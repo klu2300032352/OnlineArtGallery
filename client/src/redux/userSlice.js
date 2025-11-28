@@ -4,11 +4,14 @@ import { createAsyncThunk, createSlice, isAnyOf } from '@reduxjs/toolkit'
 // register user
 export const registerUser = createAsyncThunk('registerUser', async (registerData, { rejectWithValue }) => {
     try {
-        const { data, status } = await axios.post(`/api/v1/register`, registerData, {headers: {'Content-Type': 'application/json'}});
+        const { data, status } = await axios.post(`/api/v1/register`, registerData, {
+            withCredentials: true,
+            headers: {'Content-Type': 'application/json'}
+        });
         if (status >= 300) {return rejectWithValue(data)};
         return data;
     } catch (err) {
-        return rejectWithValue(err.response.data);
+        return rejectWithValue(err.response?.data || { message: err.message });
     }
 });
 

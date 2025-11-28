@@ -1,6 +1,6 @@
 import axios from 'axios'
 import Stripe from 'stripe'
-import { User } from '../models/userModel.js'
+import User from '../models/userModel.js'
 import catchAsyncError from '../utility/catchAsyncError.js'
 
 // publishable key
@@ -30,6 +30,14 @@ export const createPaymentIntent = catchAsyncError(async (req, res, next) => {
 export const verifyKhaltiPayment = catchAsyncError(async (req, res, next) => {
     const {token, amount, user_id} = req.body;
     const user = await User.findById(user_id);
+
+    // Validate that user has khalti secret key configured
+    if (!user.donation?.khalti?.secret_key) {
+        return res.status(400).json({
+            success: false,
+            message: "Khalti payment is not configured for this user. Please set up your Khalti credentials first."
+        });
+    }
 
     const {data} = await axios.post(
         "https://khalti.com/api/v2/payment/verify/", 

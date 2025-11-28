@@ -62,7 +62,7 @@ const Profile = () => {
             <section className='profileSection'>
                 <div className="profileCard">
                     <div className="avatar">
-                        {myData && userData._id === myData._id && 
+                        {myData && userData && userData._id === myData._id && 
                             <label htmlFor='avatar'>
                                 {isLoading ? <Spinner /> : (
                                     <>
@@ -104,18 +104,19 @@ const Profile = () => {
                     }
 
                     <div className="buttons">
-                        {(userData._id !== myData?._id) && (userData.role !== 'admin') && <HireDialog />}
-                        {(userData._id !== myData?._id) && (userData?.donation?.khalti?.public_key && userData?.donation?.khalti?.secret_key) && <Khalti />}
+                        {userData && (userData._id !== myData?._id) && (userData.role !== 'admin') && <HireDialog />}
+                        {userData && (userData._id !== myData?._id) && (userData?.donation?.khalti?.public_key && userData?.donation?.khalti?.secret_key) && <Khalti />}
                     </div>
                 </div>
 
                 <div className="profileOptions">
                     <nav ref={menuRef} onClick={handleScroll}>
                         <NavLink to='artworks'>Artworks</NavLink>
-                        {myData && userData._id === myData._id && <NavLink to='likes'>Likes</NavLink>}
-                        {myData && userData._id === myData._id && <NavLink to='detail'>Detail</NavLink>}
+                        {myData && userData && userData._id === myData._id && <NavLink to='likes'>Likes</NavLink>}
+                        {myData && userData && userData._id === myData._id && <NavLink to='detail'>Detail</NavLink>}
                         {
                             myData && 
+                            userData && 
                             userData._id === myData._id && 
                             roles.includes(myData.role) && 
                             <NavLink to='orders'>Orders</NavLink>

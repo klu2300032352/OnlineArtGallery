@@ -20,8 +20,13 @@ const Card = ({art, title, style}) => {
 
   // handle add to cart
   const handleAddToCart = (art) => {
-    if(art.artStatus === 'sold'){
-      toast.warn('The artwork is already sold.')
+    if(!art || !art._id || art.artStatus === 'sold'){
+      toast.warn('The artwork is already sold or not available.')
+      return;
+    }
+
+    if(!art.images || !art.images[0]){
+      toast.error('Art image not available');
       return;
     }
 
@@ -42,18 +47,23 @@ const Card = ({art, title, style}) => {
       return navigate('/login')
     }
 
+    if(!art || !art._id || !art.images || !art.images[0]){
+      toast.error('Art data not available');
+      return;
+    }
+
     if(hasLiked) {toast.warn("Already Liked!")}
 		dispatch(addToLikes({artId: art._id, artName: art.name, artPrice: art.price, artCategory: art.category, artImage: art.images[0].original_image_url}));
 	}
 
   // useEffect
   useEffect(() => {
-    if (myData && myData.likes) {
+    if (myData && myData.likes && art && art._id) {
       const foundLike = myData.likes.find(item => item.artId.toString() === art._id.toString());
       setHasLiked(foundLike !== undefined);
     }
 
-  }, [myData, art._id]);
+  }, [myData, art?._id]);
 
   // useEffect
   useEffect(() => {
@@ -73,19 +83,25 @@ const Card = ({art, title, style}) => {
       {art?.artStatus === 'sold' && <div className="artStatus">Sold</div>}  
       <div className='itemImage'>
         <Watermark className="watermark" content={['Visart', 'Copyright Reserved']}>
-          <img src={art.images[0].watermarked_image_url} alt="product-pic" />
+          {art && art.images && art.images.length > 0 && art.images[0].watermarked_image_url ? (
+            <img src={art.images[0].watermarked_image_url} alt="product-pic" />
+          ) : (
+            <div style={{width: '100%', height: '100%', backgroundColor: '#f0f0f0', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+              <p>No Image Available</p>
+            </div>
+          )}
         </Watermark>
       </div>
 
       <div className='itemInfo'>
-        <p>{art.name}</p>
-        <p>Rs {art.price} {title === "Special Offers" && <span>(-{art.discount}%)</span>}</p>
+        <p>{art?.name || 'Art'}</p>
+        <p>Rs {art?.price || 'N/A'} {title === "Special Offers" && art?.discount && <span>(-{art.discount}%)</span>}</p>
       </div>
 
       <div className="itemButtons">
 
         {
-          myData?._id !== art.creator && (
+          art && art._id && myData?._id !== art.creator && (
             <button disabled={myData?._id === art.creator} onClick={() => handleAddToCart(art)}>
               <i className={cartItems.find(item => item.artId === art._id) ? "fa fa-check" : "fa-solid fa-cart-shopping"} aria-hidden="true"></i>
               <span>{cartItems.find(item => item.artId === art._id) ? "Added To Cart" : "Add To Cart"}</span>
@@ -93,7 +109,7 @@ const Card = ({art, title, style}) => {
           )
         }
 
-        <button onClick={() => navigate(`/art/${art._id}`)}>
+        <button onClick={() => art && art._id && navigate(`/art/${art._id}`)}>
           <i className="fa-regular fa-eye"></i>
           <span>View Detail</span>
         </button>

@@ -14,7 +14,7 @@ const Register = () => {
   const navigate = useNavigate();
   const {isLoading} = useSelector(state => state.user)
   const { message, error, isAuthenticated} = useSelector(state => state.user)
-  const [user, setUser] = useState({name: "", email: "", password: "", confirmPassword: "", role: ""});
+  const [user, setUser] = useState({name: "", email: "", password: "", confirmPassword: "", role: "user"});
 
   const handleChange = (e) => {return setUser({...user, [e.target.name]: e.target.value})};
   const handleSubmit = (e) => {

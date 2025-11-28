@@ -4,7 +4,7 @@ import path from 'path';
 import sharp from 'sharp';
 import cloudinary from 'cloudinary'
 import { Art } from "../models/artModel.js";
-import { User } from "../models/userModel.js";
+import User from "../models/userModel.js";
 import catchAsyncError from "../utility/catchAsyncError.js";
 import ErrorHandler from "../utility/errorHandler.js";
 import ArtApiFeatures from "../utility/artApiFeatures.js";

@@ -1,6 +1,6 @@
 import { Art } from "../models/artModel.js";
 import { Order } from "../models/orderModel.js";
-import { User } from "../models/userModel.js";
+import User from "../models/userModel.js"; // ✅ correct
 import catchAsyncError from "../utility/catchAsyncError.js";
 import UserApiFeatures from "../utility/userApiFeatures.js";
 

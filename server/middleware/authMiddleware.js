@@ -1,7 +1,10 @@
 import jwt from 'jsonwebtoken';
 import ErrorHandler from '../utility/errorHandler.js';
 import catchAsyncError from '../utility/catchAsyncError.js';
-import { User } from '../models/userModel.js';
+import User from "../models/userModel.js"; // ✅ correct
+
+
+
 
 // is authendicated or not
 export const isAuthenticated = catchAsyncError(async (req, res, next) => {

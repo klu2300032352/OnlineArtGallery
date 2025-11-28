@@ -18,7 +18,8 @@ import orderRoutes from './routes/orderRoutes.js'
 import adminRoutes from './routes/adminRoutes.js'
 
 // dot env
-dotenv.config({path: './config.env'});
+dotenv.config();
+
 
 
 // express app
